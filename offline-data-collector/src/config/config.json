@@ -1,0 +1,44 @@
+{
+  "platforms": {
+    "hardware": [
+      "Arduino",
+      "Raspberry Pi",
+      "ESP32"
+    ],
+    "software": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ]
+  },
+  "dataStructure": {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "age",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "required": false,
+        "validation": {
+          "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+        }
+      }
+    ]
+  },
+  "upload": {
+    "maxFileSize": 10485760,
+    "allowedFileTypes": [
+      "image/jpeg",
+      "image/png",
+      "application/pdf"
+    ]
+  }
+}

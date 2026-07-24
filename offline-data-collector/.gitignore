@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+
+# Uploads / Exports / Attachments (runtime data)
+uploads/
+exports/
+attachments/
+assets/
+
+# Temp files
+*.tmp
+*.bak
+.~*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/
+
+# Sample files
+示例_*.xlsx

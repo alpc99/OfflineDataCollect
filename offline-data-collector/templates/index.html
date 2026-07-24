@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目数据采集软件V1.0.0.0</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- ===== 整体布局 ===== -->
+    <div class="app-root">
+        <!-- ===== 头部 ===== -->
+        <header class="app-header">
+            <h1 id="appTitle">📋 项目数据采集软件V1.0.0.0</h1>
+            <div class="header-actions">
+                <button id="btnImportPackage" class="btn btn-secondary">
+                    📦 导入数据包
+                </button>
+                <button id="btnExport" class="btn btn-success" disabled>
+                    💾 导出数据包
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== 内容区（左侧边栏 + 主区域） ===== -->
+        <div class="content-wrapper">
+            <!-- 左侧边栏 - 采集任务列表（纵向排列） -->
+            <aside id="taskSidebar" class="task-sidebar" style="display:none;">
+                <div class="task-sidebar-header">
+                    <span>📑 采集任务</span>
+                    <button id="btnImportTemplate" class="btn btn-sm btn-primary">
+                        📥 导入任务
+                    </button>
+                </div>
+                <div id="taskList" class="task-list"></div>
+            </aside>
+
+            <!-- ===== 主内容区（铺满剩余空间） ===== -->
+            <main class="app-main">
+                <!-- 空状态提示 -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📂</div>
+                    <h2>请导入采集任务</h2>
+                    <p>支持 .et / .xls / .xlsx 格式的表格文件</p>
+                    <p class="hint">表格需包含三列：<strong>字段分类</strong>、<strong>字段名称</strong>、<strong>数据类别</strong></p>
+                    <p class="hint">数据类别选项：<em>文本</em>、<em>数据</em>、<em>日期</em>、<em>附件</em></p>
+                    <button id="btnEmptyImport" class="btn btn-primary btn-lg">
+                        📥 导入任务
+                    </button>
+                </div>
+
+                <!-- 数据采集表单 -->
+                <div id="dataForm" class="data-form" style="display:none;">
+                    <div id="formSections" class="form-sections"></div>
+                    <div class="form-footer">
+                        <button id="btnSaveDraft" class="btn btn-outline">💾 暂存数据</button>
+                        <button id="btnExportBottom" class="btn btn-success">💾 导出数据包</button>
+                    </div>
+                </div>
+
+                <!-- 加载状态 -->
+                <div id="loadingState" class="loading-state" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>处理中...</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== 隐藏的文件输入框 ===== -->
+    <input type="file" id="fileTemplateInput" accept=".xlsx,.xls,.xlsm,.et" style="display:none">
+    <input type="file" id="filePackageInput" accept=".zip" style="display:none">
+
+    <!-- ===== Toast 消息容器 ===== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ===== 使用说明弹窗 ===== -->
+    <div id="helpModal" class="modal-overlay" style="display:none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>📖 软件操作使用说明</h2>
+                <button id="btnCloseHelp" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>一、导入采集任务</h3>
+                <p>点击左侧边栏下方<strong>"导入任务"</strong>按钮，或页面中央的导入按钮，选择 .et / .xls / .xlsx 格式的表格文件。表格需包含以下三列：</p>
+                <ul>
+                    <li><strong>字段分类</strong> — 用于分组显示</li>
+                    <li><strong>字段名称</strong> — 数据字段的名称</li>
+                    <li><strong>数据类别</strong> — 支持四种类型：<em>文本</em>、<em>数据</em>、<em>日期</em>、<em>附件</em></li>
+                </ul>
+
+                <h3>二、多任务支持</h3>
+                <p>若导入的表格包含多个 Sheet 页，左侧将显示<strong>"采集任务"</strong>列表，点击不同任务名称可切换当前编辑的任务。数据录入和导出操作仅对当前选中的任务生效。</p>
+
+                <h3>三、数据录入</h3>
+                <ul>
+                    <li><strong>文本</strong>：多行文本框，自由输入文字内容</li>
+                    <li><strong>数据</strong>：单行文本框，支持数值格式</li>
+                    <li><strong>日期</strong>：点击日期输入框弹出日历选择器，选择后自动填入日期</li>
+                    <li><strong>附件</strong>：点击"选择文件上传"按钮，可上传多个文件作为附件</li>
+                </ul>
+                <p>按 <kbd>Ctrl+S</kbd> 可随时暂存当前录入的数据。</p>
+
+                <h3>四、数据导出与导入</h3>
+                <ul>
+                    <li><strong>导出数据包</strong>：将当前采集任务的数据打包为 .zip 文件下载，包含所有字段值及附件</li>
+                    <li><strong>导入数据包</strong>：导入之前导出的 .zip 数据包，恢复数据和附件</li>
+                </ul>
+                <p>导出仅导出<strong>当前选中任务</strong>的数据。</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
